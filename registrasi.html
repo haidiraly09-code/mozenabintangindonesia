@@ -1,0 +1,1281 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrasi Calon Pekerja — PT. Mozena Bintang Indonesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&amp;family=DM+Sans:wght@300;400;500&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Premium HSL Color Palette matching PT. Mozena flyer styling */
+      --primary: #005F59;
+      /* Aligned with mockup dark teal */
+      --primary-dark: #004D48;
+      --primary-mid: #00736C;
+      --primary-light: #00A59A;
+      --primary-pale: #E6F7F6;
+      --primary-pale2: #F0FDFB;
+
+      --secondary: #0F2D59;
+      /* Navy */
+      --secondary-dark: #0A1E3C;
+      --secondary-mid: #1A3F70;
+      --secondary-light: #2A5488;
+      --secondary-pale: #E6EEF8;
+      --secondary-pale2: #F1F6FC;
+
+      --accent: #EAB308;
+      --accent-light: #FCD34D;
+      --accent-pale: #FFFBEB;
+
+      --dark: #0F2D59;
+      --cream: #F3F4F6;
+      /* Light gray background */
+      --white: #FFFFFF;
+
+      --text-dark: #0F2D59;
+      --text-body: #475569;
+      --text-muted: #64748B;
+      --text-light: #94A3B8;
+
+      --border: #E5E7EB;
+      --border-light: rgba(15, 45, 89, 0.04);
+      --success: #15803D;
+      --success-light: #DCFCE7;
+      --danger: #991B1B;
+      --danger-light: #FEE2E2;
+
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", "DM Sans", sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* TOPNAV DESIGN */
+    .topnav {
+      background: var(--primary);
+      padding: 0 10%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .topnav-logo-link {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      transition: var(--transition);
+    }
+
+    .topnav-logo-link:hover {
+      opacity: 0.9;
+    }
+
+    .topnav-menu {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      height: 100%;
+    }
+
+    .topnav-menu-link {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      height: 100%;
+      position: relative;
+      word-spacing: 2px;
+    }
+
+    .topnav-menu-link:hover {
+      color: #ffffff;
+    }
+
+    .topnav-menu-link.active {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .topnav-menu-link.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px 2px 0 0;
+    }
+
+    /* HERO BLOCK WITH BG IMAGE */
+    .page-hero-premium {
+      background: linear-gradient(rgba(0, 95, 89, 0.75), rgba(0, 95, 89, 0.75)), url("img/hero_registration.png");
+      background-size: cover;
+      background-position: center;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-inner-premium {
+      max-width: 800px;
+      padding: 0 24px;
+      margin-bottom: 50px;
+    }
+
+    .hero-title-premium {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-desc-premium {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(13px, 2.5vw, 14.5px);
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* WIZARD FORM BODY */
+    .page-body {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .form-card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #E5E7EB;
+      padding: 48px;
+      margin-top: -60px;
+      /* Overlap effect */
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      z-index: 10;
+    }
+
+    /* WIZARD PROGRESS STEPS */
+    .steps-row-premium {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .step-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .step-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #F3F4F6;
+      color: #9CA3AF;
+      border: 2px solid #E5E7EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .step-indicator.active .step-circle {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-pale);
+    }
+
+    .step-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9CA3AF;
+      text-align: center;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .step-indicator.active .step-text {
+      color: var(--primary);
+    }
+
+    .step-line {
+      flex: 1;
+      height: 2px;
+      background: #E5E7EB;
+      margin-top: -24px;
+      /* align with circles vertically */
+      position: relative;
+      z-index: 1;
+      margin-left: -15px;
+      margin-right: -15px;
+      transition: var(--transition);
+    }
+
+    .step-line.active {
+      background: var(--primary);
+    }
+
+    /* STEP FIELDS CONTAINER */
+    .wizard-step {
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .step-header {
+      border-left: 3px solid var(--primary);
+      padding-left: 12px;
+      margin-bottom: 28px;
+      margin-top: 12px;
+    }
+
+    .step-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* FORM LAYOUT */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #374151;
+      /* gray-700 */
+      letter-spacing: 0.3px;
+    }
+
+    .form-group label .req {
+      color: #EF4444;
+      /* red-500 */
+      margin-left: 2px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      font-family: "Plus Jakarta Sans", "DM Sans", sans-serif;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--secondary);
+      /* Navy text */
+      background: #ffffff;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 8px;
+      padding: 12px 16px;
+      outline: none;
+      width: 100%;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-pale);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #9CA3AF;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* DASHED UPLOAD FIELD */
+    .upload-dashed-area {
+      border: 2px dashed #D1D5DB;
+      border-radius: 12px;
+      background: #F9FAFB;
+      padding: 32px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .upload-dashed-area:hover {
+      border-color: var(--primary);
+      background: var(--primary-pale2);
+    }
+
+    .upload-icon-svg {
+      color: var(--primary);
+      width: 48px;
+      height: 48px;
+    }
+
+    .photo-preview-wrap {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .photo-preview-wrap.show {
+      display: flex;
+    }
+
+    .photo-preview-wrap img {
+      max-height: 180px;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+    }
+
+    .photo-preview-name {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-body);
+      word-break: break-all;
+      text-align: center;
+      max-width: 90%;
+    }
+
+    .photo-clear-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #B91C1C;
+      /* red-700 */
+      background: #FEE2E2;
+      /* red-100 */
+      border: 1px solid #FCA5A5;
+      border-radius: 6px;
+      padding: 6px 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .photo-clear-btn:hover {
+      background: #B91C1C;
+      color: #ffffff;
+      border-color: #B91C1C;
+    }
+
+    /* WIZARD ACTIONS */
+    .form-actions-premium {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 32px;
+      border-top: 1px solid #F3F4F6;
+      padding-top: 24px;
+    }
+
+    .btn-prev-wizard {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-prev-wizard:hover {
+      background: var(--primary-pale);
+    }
+
+    .btn-next-wizard,
+    .btn-submit-wizard {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-next-wizard:hover,
+    .btn-submit-wizard:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 95, 89, 0.15);
+    }
+
+    /* ALERTS */
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-bottom: 20px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid transparent;
+      font-weight: 500;
+    }
+
+    .alert.show {
+      display: flex;
+    }
+
+    .alert-success {
+      background: #F0FDF4;
+      color: #15803D;
+      border-color: #86EFAC;
+    }
+
+    .alert-error {
+      background: #FEF2F2;
+      color: #B91C1C;
+      border-color: #FCA5A5;
+    }
+
+    /* FOOTER DESIGN */
+    footer {
+      background: #0F172A !important;
+      padding: 60px 10% 30px !important;
+      border-top: none !important;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1.5fr;
+      gap: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 40px;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #fff;
+    }
+
+    .footer-logo-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .footer-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #94A3B8;
+    }
+
+    .footer-social-icons {
+      display: flex;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .social-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .social-icon-btn:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: #94A3B8;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+      transform: translateX(4px);
+    }
+
+    .footer-bottom {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748B;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 20px;
+    }
+
+    /* RESPONSIVE LAYOUT */
+    @media (max-width: 992px) {
+      .topnav {
+        padding: 0 4rem;
+      }
+
+      .page-hero-premium {
+        height: 300px;
+      }
+
+      .page-body {
+        padding: 0 4rem 60px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      footer {
+        padding: 40px 4rem 30px !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .form-card {
+        padding: 32px 24px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .steps-row-premium {
+        padding: 0;
+        margin-bottom: 36px;
+      }
+
+      .step-text {
+        font-size: 9px;
+      }
+
+      .step-circle {
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
+      }
+
+      .step-line {
+        margin-top: -21px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topnav {
+        padding: 12px 1.5rem !important;
+        height: auto !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        align-items: center !important;
+      }
+
+      .topnav-menu {
+        gap: 16px !important;
+        height: auto !important;
+      }
+
+      .topnav-menu-link {
+        font-size: 12.5px !important;
+        padding: 4px 0 !important;
+        height: auto !important;
+      }
+
+      .topnav-menu-link.active::after {
+        bottom: -4px !important;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .page-body {
+        padding: 0 1.5rem 40px;
+      }
+
+      .steps-row-premium {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .step-indicator {
+        flex-direction: row;
+        gap: 12px;
+      }
+
+      .step-text {
+        white-space: normal;
+        text-align: left;
+      }
+
+      .step-line {
+        display: none;
+        /* hide connectors in vertical flow */
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="gold-bar"></div>
+
+  <nav class="topnav">
+    <div class="topnav-brand">
+      <a href="index.html" class="topnav-logo-link">Mozena-Agency</a>
+    </div>
+    <div class="topnav-menu">
+      <a href="katalog.html" class="topnav-menu-link">Katalog Pekerja</a>
+      <a href="index.html" class="topnav-menu-link">Beranda</a>
+      <a href="registrasi.html" class="topnav-menu-link active">Pendaftaran Pekerja</a>
+    </div>
+  </nav>
+
+  <div class="page-hero-premium">
+    <div class="hero-inner-premium">
+      <h1 class="hero-title-premium">Gabung Sebagai Mitra Kami</h1>
+      <p class="hero-desc-premium">
+        Jadilah bagian dari jaringan asisten rumah tangga profesional terpercaya di Indonesia.
+      </p>
+    </div>
+  </div>
+
+  <div class="page-body">
+    <!-- WIZARD CARD -->
+    <div class="form-card">
+      <!-- 3-Step Wizard Indicator -->
+      <div class="steps-row-premium">
+        <div class="step-indicator active" id="stepIndicator1">
+          <div class="step-circle">1</div>
+          <div class="step-text">Informasi Pribadi</div>
+        </div>
+        <div class="step-line" id="stepLine1"></div>
+        <div class="step-indicator" id="stepIndicator2">
+          <div class="step-circle">2</div>
+          <div class="step-text">Keahlian &amp; Pengalaman</div>
+        </div>
+        <div class="step-line" id="stepLine2"></div>
+        <div class="step-indicator" id="stepIndicator3">
+          <div class="step-circle">3</div>
+          <div class="step-text">Dokumen Pendukung</div>
+        </div>
+      </div>
+
+      <form id="registrasiForm">
+        <div id="formAlert" class="alert"></div>
+        <!-- STEP 1 FIELDS -->
+        <div class="wizard-step" id="step1Fields">
+          <div class="step-header">
+            <h2 class="step-title">Lengkapi Data Diri</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nama Lengkap (Sesuai KTP) <span class="req">*</span></label>
+              <input type="text" name="nama" placeholder="Masukkan nama lengkap" required />
+            </div>
+            <div class="form-group">
+              <label>Nomor WhatsApp/Telepon <span class="req">*</span></label>
+              <input type="tel" name="telepon" placeholder="08xx xxxx xxxx" required />
+            </div>
+            <div class="form-group">
+              <label>Tanggal Lahir <span class="req">*</span></label>
+              <input type="date" name="tanggal_lahir" required />
+            </div>
+            <div class="form-group full">
+              <label>Alamat Tinggal Saat Ini <span class="req">*</span></label>
+              <textarea name="kota_asal" placeholder="Jl. Nama Jalan No. 12, Kelurahan, Kecamatan..."
+                required></textarea>
+            </div>
+            <div class="form-group full">
+              <label>Foto Profil Full Body <span class="req">*</span></label>
+              <div class="upload-dashed-area" id="uploadDashedArea">
+                <!-- State: Empty/Placeholder -->
+                <div class="upload-placeholder" id="uploadPlaceholder"
+                  style="display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%;">
+                  <img class="upload-icon-svg" src="img/image.png" alt="Icon" style="object-fit: contain;" />
+                  <span style="font-size: 13.5px; font-weight: 600; color: #374151;">Klik untuk unggah atau seret foto
+                    ke sini</span>
+                  <span style="font-size: 11px; color: #9CA3AF;">Format JPG/PNG, Maks. 2MB</span>
+                </div>
+
+                <!-- State: Selected/Preview -->
+                <div class="photo-preview-wrap" id="photoPreview">
+                  <img id="photoPreviewImg" src="" alt="Preview" />
+                  <span class="photo-preview-name" id="photoPreviewName"></span>
+                  <button type="button" class="photo-clear-btn" id="photoClearBtn">Hapus</button>
+                </div>
+
+                <input type="file" id="fotoBadan" name="foto_badan" accept="image/*" required style="display: none;" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 FIELDS -->
+        <div class="wizard-step" id="step2Fields" style="display: none;">
+          <div class="step-header">
+            <h2 class="step-title">Keahlian &amp; Pengalaman</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label style="display: block; margin-bottom: 8px;">Bidang Keahlian<span class="req">*</span></label>
+              <div class="skills-checkbox-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 6px;">
+                <label class="skill-checkbox-card"
+                  style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 14px; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                  onmouseover="this.style.borderColor='var(--tosca)'; this.style.background='rgba(0,165,154,0.02)'"
+                  onmouseout="if(!this.querySelector('input').checked){ this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc'; }">
+                  <input type="checkbox" name="keahlian" value="PRT Bersih-bersih"
+                    style="width: 16px; height: 16px; accent-color: var(--tosca);"
+                    onchange="this.parentElement.style.borderColor = this.checked ? 'var(--tosca)' : '#e2e8f0'; this.parentElement.style.background = this.checked ? 'rgba(0,165,154,0.04)' : '#f8fafc';" />
+                  <span style="font-size: 13.5px; font-weight: 500; color: var(--navy);">PRT Bersih-bersih</span>
+                </label>
+                <label class="skill-checkbox-card"
+                  style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 14px; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                  onmouseover="this.style.borderColor='var(--tosca)'; this.style.background='rgba(0,165,154,0.02)'"
+                  onmouseout="if(!this.querySelector('input').checked){ this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc'; }">
+                  <input type="checkbox" name="keahlian" value="PRT Momong"
+                    style="width: 16px; height: 16px; accent-color: var(--tosca);"
+                    onchange="this.parentElement.style.borderColor = this.checked ? 'var(--tosca)' : '#e2e8f0'; this.parentElement.style.background = this.checked ? 'rgba(0,165,154,0.04)' : '#f8fafc';" />
+                  <span style="font-size: 13.5px; font-weight: 500; color: var(--navy);">PRT Momong</span>
+                </label>
+                <label class="skill-checkbox-card"
+                  style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 14px; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                  onmouseover="this.style.borderColor='var(--tosca)'; this.style.background='rgba(0,165,154,0.02)'"
+                  onmouseout="if(!this.querySelector('input').checked){ this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc'; }">
+                  <input type="checkbox" name="keahlian" value="PRT Serabutan"
+                    style="width: 16px; height: 16px; accent-color: var(--tosca);"
+                    onchange="this.parentElement.style.borderColor = this.checked ? 'var(--tosca)' : '#e2e8f0'; this.parentElement.style.background = this.checked ? 'rgba(0,165,154,0.04)' : '#f8fafc';" />
+                  <span style="font-size: 13.5px; font-weight: 500; color: var(--navy);">PRT Serabutan</span>
+                </label>
+                <label class="skill-checkbox-card"
+                  style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 14px; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                  onmouseover="this.style.borderColor='var(--tosca)'; this.style.background='rgba(0,165,154,0.02)'"
+                  onmouseout="if(!this.querySelector('input').checked){ this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc'; }">
+                  <input type="checkbox" name="keahlian" value="PRT Masak"
+                    style="width: 16px; height: 16px; accent-color: var(--tosca);"
+                    onchange="this.parentElement.style.borderColor = this.checked ? 'var(--tosca)' : '#e2e8f0'; this.parentElement.style.background = this.checked ? 'rgba(0,165,154,0.04)' : '#f8fafc';" />
+                  <span style="font-size: 13.5px; font-weight: 500; color: var(--navy);">PRT Masak</span>
+                </label>
+                <label class="skill-checkbox-card"
+                  style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 14px; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                  onmouseover="this.style.borderColor='var(--tosca)'; this.style.background='rgba(0,165,154,0.02)'"
+                  onmouseout="if(!this.querySelector('input').checked){ this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc'; }">
+                  <input type="checkbox" name="keahlian" value="Semi Suster"
+                    style="width: 16px; height: 16px; accent-color: var(--tosca);"
+                    onchange="this.parentElement.style.borderColor = this.checked ? 'var(--tosca)' : '#e2e8f0'; this.parentElement.style.background = this.checked ? 'rgba(0,165,154,0.04)' : '#f8fafc';" />
+                  <span style="font-size: 13.5px; font-weight: 500; color: var(--navy);">Semi Suster</span>
+                </label>
+                <label class="skill-checkbox-card"
+                  style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 14px; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                  onmouseover="this.style.borderColor='var(--tosca)'; this.style.background='rgba(0,165,154,0.02)'"
+                  onmouseout="if(!this.querySelector('input').checked){ this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc'; }">
+                  <input type="checkbox" name="keahlian" value="Suster Bayi"
+                    style="width: 16px; height: 16px; accent-color: var(--tosca);"
+                    onchange="this.parentElement.style.borderColor = this.checked ? 'var(--tosca)' : '#e2e8f0'; this.parentElement.style.background = this.checked ? 'rgba(0,165,154,0.04)' : '#f8fafc';" />
+                  <span style="font-size: 13.5px; font-weight: 500; color: var(--navy);">Suster Bayi</span>
+                </label>
+                <label class="skill-checkbox-card"
+                  style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 14px; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                  onmouseover="this.style.borderColor='var(--tosca)'; this.style.background='rgba(0,165,154,0.02)'"
+                  onmouseout="if(!this.querySelector('input').checked){ this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc'; }">
+                  <input type="checkbox" name="keahlian" value="Suster Balita"
+                    style="width: 16px; height: 16px; accent-color: var(--tosca);"
+                    onchange="this.parentElement.style.borderColor = this.checked ? 'var(--tosca)' : '#e2e8f0'; this.parentElement.style.background = this.checked ? 'rgba(0,165,154,0.04)' : '#f8fafc';" />
+                  <span style="font-size: 13.5px; font-weight: 500; color: var(--navy);">Suster Balita</span>
+                </label>
+                <label class="skill-checkbox-card"
+                  style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 14px; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                  onmouseover="this.style.borderColor='var(--tosca)'; this.style.background='rgba(0,165,154,0.02)'"
+                  onmouseout="if(!this.querySelector('input').checked){ this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc'; }">
+                  <input type="checkbox" name="keahlian" value="Suster Lansia"
+                    style="width: 16px; height: 16px; accent-color: var(--tosca);"
+                    onchange="this.parentElement.style.borderColor = this.checked ? 'var(--tosca)' : '#e2e8f0'; this.parentElement.style.background = this.checked ? 'rgba(0,165,154,0.04)' : '#f8fafc';" />
+                  <span style="font-size: 13.5px; font-weight: 500; color: var(--navy);">Suster Lansia</span>
+                </label>
+                <label class="skill-checkbox-card"
+                  style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 14px; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                  onmouseover="this.style.borderColor='var(--tosca)'; this.style.background='rgba(0,165,154,0.02)'"
+                  onmouseout="if(!this.querySelector('input').checked){ this.style.borderColor='#e2e8f0'; this.style.background='#f8fafc'; }">
+                  <input type="checkbox" name="keahlian" value="Lainnya"
+                    style="width: 16px; height: 16px; accent-color: var(--tosca);"
+                    onchange="this.parentElement.style.borderColor = this.checked ? 'var(--tosca)' : '#e2e8f0'; this.parentElement.style.background = this.checked ? 'rgba(0,165,154,0.04)' : '#f8fafc'; toggleKeahlianLainnya(this);" />
+                  <span style="font-size: 13.5px; font-weight: 500; color: var(--navy);">Lainnya</span>
+                </label>
+              </div>
+            </div>
+            <div id="keahlianLainnyaWrap" class="form-group full" style="display: none; margin-top: 16px;">
+              <label style="display: block; margin-bottom: 8px;">Sebutkan Keahlian Lainnya <span
+                  class="req">*</span></label>
+              <input type="text" id="keahlianLainnya" placeholder=" "
+                style="width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px;" />
+            </div>
+            <div class="form-group">
+              <label>Pengalaman Kerja (Tahun)</label>
+              <input type="number" name="pengalaman" min="0" placeholder="0" />
+            </div>
+            <div class="form-group full">
+              <label>Deskripsi Pengalaman</label>
+              <textarea name="deskripsi" placeholder="Ceritakan pengalaman kerja Anda secara singkat…"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 FIELDS -->
+        <div class="wizard-step" id="step3Fields" style="display: none;">
+          <div class="step-header">
+            <h2 class="step-title">Dokumen Pendukung</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Penempatan Pilihan <span class="req">*</span></label>
+              <select name="penempatan" required>
+                <option value="">— Pilih Wilayah —</option>
+                <option value="Jawa Timur">Jawa Timur</option>
+                <option value="Jabodetabek">Jabodetabek</option>
+                <option value="Luar Pulau">Luar Pulau</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Link CV (Google Drive / URL)</label>
+              <input type="url" name="cv_url" placeholder="https://drive.google.com/…" />
+              <small style="margin-top: 4px; font-size: 11px; color: #9CA3AF;">Opsional — jika memiliki CV
+                digital</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIZARD ACTIONS -->
+        <div class="form-actions-premium">
+          <button type="button" class="btn-prev-wizard" id="prevStepBtn" onclick="prevStep()" style="display: none;">
+            Sebelumnya
+          </button>
+          <button type="button" class="btn-next-wizard" id="nextStepBtn" onclick="nextStep()">
+            Selanjutnya &gt;
+          </button>
+          <button type="submit" class="btn-submit-wizard" id="submitFormBtn" style="display: none;">
+            Kirim Pendaftaran
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo-row">
+          <img src="img/logo%20mozena.jpeg" alt="Logo" class="footer-logo-img" />
+          <span class="footer-logo-text">PT. Mozena Bintang Indonesia</span>
+        </div>
+        <p class="footer-desc">
+          Penyedia tenaga kerja domestik terpercaya, profesional, dan telah melalui proses verifikasi yang ketat untuk
+          kenyamanan keluarga Anda.
+        </p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Tautan Cepat</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="katalog.html">Katalog PRT</a>
+          <a href="registrasi.html">Registrasi Calon Pekerja</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact Us</div>
+        <div style="font-size: 13px; color: #94a3b8; display: flex; flex-direction: column; gap: 8px;">
+          <div>PT. Mozena Bintang Indonesia</div>
+          <div>Jl. Ploso Timur 3A No. 80, Surabaya</div>
+          <div style="color: #ffffff; font-weight: 500;">+62 895-4066-63336 (WhatsApp)</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
+          <a href="https://wa.me/62895406663336" target="_blank"
+            style="width: 36px; height: 36px; background: #ffffff; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #0F172A; text-decoration: none; transition: transform 0.2s;"
+            onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+              <path
+                d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.977h.004c4.368 0 7.927-3.558 7.93-7.93a7.897 7.897 0 0 0-2.327-5.621zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.618-4.955c-.199-.099-1.18-.583-1.362-.649-.182-.065-.315-.099-.447.099-.133.197-.513.649-.629.782-.117.133-.234.148-.433.048-1.936-.968-2.516-1.743-2.91-2.428-.117-.197-.012-.303.087-.402.09-.089.197-.23.297-.346.1-.115.133-.197.199-.328.065-.131.033-.246-.017-.346-.05-.099-.447-1.077-.611-1.47-.16-.387-.323-.335-.447-.341-.117-.006-.252-.007-.387-.007a.725.725 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .924.671 1.815.766 1.947.095.131 1.32 2.016 3.199 2.825.447.193.797.308 1.071.395.449.143.858.123 1.182.075.362-.054 1.18-.483 1.348-.925.168-.443.168-.823.118-.903-.05-.08-.182-.131-.381-.23z" />
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/ptmozena.surabaya?igsh=Y291NDFueW9xZ2R6" target="_blank"
+            style="width: 36px; height: 36px; background: #ffffff; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #0F172A; text-decoration: none; transition: transform 0.2s;"
+            onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+              <path
+                d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z" />
+            </svg>
+          </a>
+          <a href="https://wa.me/62895406663336?text=Halo%20Admin,%20saya%20ingin%20mengajukan%20layanan%20pengaduan"
+            target="_blank"
+            style="background: #005F59; border: 1px solid #004D48; color: #ffffff; padding: 0 16px; height: 36px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color 0.2s;"
+            onmouseover="this.style.backgroundColor='#004D48'" onmouseout="this.style.backgroundColor='#005F59'">
+            Layanan Pengaduan
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 PT. Mozena Bintang Indonesia. All rights reserved.</span>
+      <span>Menghadirkan kenyamanan bagi rumah tangga Anda.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Wizard step state
+    let currentStep = 1;
+
+    function toggleKeahlianLainnya(checkbox) {
+      const wrap = document.getElementById("keahlianLainnyaWrap");
+      const input = document.getElementById("keahlianLainnya");
+      if (wrap && input) {
+        if (checkbox.checked) {
+          wrap.style.display = "block";
+          input.required = true;
+          input.focus();
+        } else {
+          wrap.style.display = "none";
+          input.required = false;
+          input.value = "";
+        }
+      }
+    }
+
+    function validateStep(step) {
+      if (step === 1) {
+        const nama = document.querySelector('input[name="nama"]');
+        const telepon = document.querySelector('input[name="telepon"]');
+        const tanggalLahir = document.querySelector('input[name="tanggal_lahir"]');
+        const kotaAsal = document.querySelector('textarea[name="kota_asal"]');
+        const fotoInput = document.getElementById("fotoBadan");
+
+        if (!nama.checkValidity()) {
+          nama.reportValidity();
+          return false;
+        }
+        if (!telepon.checkValidity()) {
+          telepon.reportValidity();
+          return false;
+        }
+        if (!tanggalLahir.checkValidity()) {
+          tanggalLahir.reportValidity();
+          return false;
+        }
+        if (!kotaAsal.checkValidity()) {
+          kotaAsal.reportValidity();
+          return false;
+        }
+        if (fotoInput.required && (!fotoInput.files || fotoInput.files.length === 0)) {
+          showAlert("Silakan pilih foto profil Anda sebelum melanjutkan (Foto Full Body).", "error");
+          return false;
+        }
+      } else if (step === 2) {
+        const checkedSkills = document.querySelectorAll('input[name="keahlian"]:checked');
+        const pengalaman = document.querySelector('input[name="pengalaman"]');
+        const deskripsi = document.querySelector('textarea[name="deskripsi"]');
+
+        if (checkedSkills.length === 0) {
+          showAlert("Silakan pilih minimal satu Bidang Keahlian.", "error");
+          return false;
+        }
+        const keahlianLainnya = document.getElementById("keahlianLainnya");
+        if (keahlianLainnya && !keahlianLainnya.checkValidity()) {
+          keahlianLainnya.reportValidity();
+          return false;
+        }
+        if (!pengalaman.checkValidity()) {
+          pengalaman.reportValidity();
+          return false;
+        }
+        if (!deskripsi.checkValidity()) {
+          deskripsi.reportValidity();
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function nextStep() {
+      if (!validateStep(currentStep)) return;
+      if (currentStep < 3) {
+        currentStep++;
+        updateWizardUI();
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        updateWizardUI();
+      }
+    }
+
+    function updateWizardUI() {
+      // Hide alert on step change
+      const alertEl = document.getElementById("formAlert");
+      if (alertEl) {
+        alertEl.style.display = "none";
+        alertEl.className = "alert";
+      }
+
+      // Toggle steps visibility
+      document.getElementById("step1Fields").style.display = currentStep === 1 ? "block" : "none";
+      document.getElementById("step2Fields").style.display = currentStep === 2 ? "block" : "none";
+      document.getElementById("step3Fields").style.display = currentStep === 3 ? "block" : "none";
+
+      // Toggle indicators active state
+      document.getElementById("stepIndicator1").classList.toggle("active", currentStep >= 1);
+      document.getElementById("stepIndicator2").classList.toggle("active", currentStep >= 2);
+      document.getElementById("stepIndicator3").classList.toggle("active", currentStep >= 3);
+
+      document.getElementById("stepLine1").classList.toggle("active", currentStep >= 2);
+      document.getElementById("stepLine2").classList.toggle("active", currentStep >= 3);
+
+      // Update buttons
+      const prevBtn = document.getElementById("prevStepBtn");
+      const nextBtn = document.getElementById("nextStepBtn");
+      const submitBtn = document.getElementById("submitFormBtn");
+      const actionsContainer = document.querySelector('.form-actions-premium');
+
+      if (currentStep === 1) {
+        prevBtn.style.display = "none";
+        nextBtn.style.display = "inline-flex";
+        submitBtn.style.display = "none";
+        actionsContainer.style.justifyContent = 'flex-end';
+      } else if (currentStep === 2) {
+        prevBtn.style.display = "inline-flex";
+        nextBtn.style.display = "inline-flex";
+        submitBtn.style.display = "none";
+        actionsContainer.style.justifyContent = 'space-between';
+      } else if (currentStep === 3) {
+        prevBtn.style.display = "inline-flex";
+        nextBtn.style.display = "none";
+        submitBtn.style.display = "inline-flex";
+        actionsContainer.style.justifyContent = 'space-between';
+      }
+
+      // Scroll to card header
+      document.querySelector(".form-card").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Photo Preview Handlers
+    const uploadDashedArea = document.getElementById("uploadDashedArea");
+    const uploadPlaceholder = document.getElementById("uploadPlaceholder");
+    const fotoInput = document.getElementById("fotoBadan");
+    const previewWrap = document.getElementById("photoPreview");
+    const previewImg = document.getElementById("photoPreviewImg");
+    const previewName = document.getElementById("photoPreviewName");
+    const clearBtn = document.getElementById("photoClearBtn");
+
+    // Click triggers file upload
+    uploadDashedArea.addEventListener("click", function (e) {
+      if (e.target === clearBtn || clearBtn.contains(e.target)) {
+        return; // Avoid triggering file selection when clear is clicked
+      }
+      fotoInput.click();
+    });
+
+    fotoInput.addEventListener("change", function () {
+      handleFileSelection(this.files[0]);
+    });
+
+    // Drag and Drop integration
+    uploadDashedArea.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      this.style.borderColor = "var(--primary)";
+      this.style.background = "var(--primary-pale2)";
+    });
+
+    uploadDashedArea.addEventListener("dragleave", function () {
+      this.style.borderColor = "#D1D5DB";
+      this.style.background = "#F9FAFB";
+    });
+
+    uploadDashedArea.addEventListener("drop", function (e) {
+      e.preventDefault();
+      this.style.borderColor = "#D1D5DB";
+      this.style.background = "#F9FAFB";
+
+      const file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith("image/")) {
+        fotoInput.files = e.dataTransfer.files;
+        handleFileSelection(file);
+      }
+    });
+
+    function handleFileSelection(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        previewImg.src = e.target.result;
+        previewName.textContent = file.name;
+        uploadPlaceholder.style.display = "none";
+        previewWrap.classList.add("show");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    clearBtn.addEventListener("click", function (e) {
+      e.stopPropagation(); // Avoid triggering open file explorer
+      clearSelectedPhoto();
+    });
+
+    function clearSelectedPhoto() {
+      fotoInput.value = "";
+      previewImg.src = "";
+      previewName.textContent = "";
+      previewWrap.classList.remove("show");
+      uploadPlaceholder.style.display = "flex";
+    }
+
+    document.getElementById("registrasiForm").addEventListener("reset", function () {
+      currentStep = 1;
+      updateWizardUI();
+      clearSelectedPhoto();
+    });
+
+    // Using global showAlert from registrasi.js to prevent duplication
+
+    // Init UI
+    document.addEventListener("DOMContentLoaded", () => {
+      updateWizardUI();
+    });
+  </script>
+  <script src="registrasi.js"></script>
+</body>
+
+</html>

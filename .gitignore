@@ -1,0 +1,8 @@
+# Ignore user uploads recursively
+uploads/**/*
+!uploads/**/.gitkeep
+!uploads/**/.gitignore
+
+# OS metadata
+Thumbs.db
+.DS_Store

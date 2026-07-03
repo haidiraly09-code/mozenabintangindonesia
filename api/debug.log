@@ -1,0 +1,19 @@
+=== UPDATE-ART DEBUG ===
+Time: 2026-05-26 02:01:11
+POST data: {"id":"1","nama":"Siti Nurhalimah","keahlian":"Semi Suster","lokasi":"Jawa Timur","deskripsi":"Berpengalaman dalam membersihkan rumah, jaga kebersihan dapur, kamar mandi, dan area rumah lainnya. Teliti dan rapi dalam bekerja. Bisa menggunakan peralatan pembersih modern.","telepon":"081234567890","pengalaman":"6","old_photo":"uploads\/photo_1779753472_f7a9a36ca5249fe13abcc339df443f12b4fcbe21.jpg"}
+Step 1: Loading config
+Step 2: Checking connection
+Step 3: Checking admin access
+Step 4: Getting POST data
+Data: id=1, nama=Siti Nurhalimah, keahlian=Semi Suster, lokasi=Jawa Timur
+Step 5: Handling photo upload
+Step 6: Preparing UPDATE statement
+SQL: UPDATE art SET nama=?, keahlian=?, lokasi=?, deskripsi=?, telepon=?, pengalaman=?, photo_url=? WHERE id=?
+Step 7: Binding parameters
+Types: sssssisi
+Values: Siti Nurhalimah | Semi Suster | Jawa Timur | Berpengalaman dalam membersihkan rumah, jaga kebersihan dapur, kamar mandi, dan area rumah lainnya. Teliti dan rapi dalam bekerja. Bisa menggunakan peralatan pembersih modern. | 081234567890 | 6 | uploads/photo_1779753472_f7a9a36ca5249fe13abcc339df443f12b4fcbe21.jpg | 1
+Step 8: Executing UPDATE
+Step 9: Logging history
+Finally: Closing connection
+Done
+

@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="PT. Mozena Bintang Indonesia — Jasa penyaluran tenaga kerja rumah tangga terpercaya di Surabaya. PRT, babysitter, suster lansia terverifikasi dan profesional." />
+  <title>PT. Mozena Bintang Indonesia - Jasa Penyaluran ART Terpercaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&amp;family=DM+Sans:wght@300;400;500&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Premium HSL Color Palette matching PT. Mozena flyer styling */
+      --primary: #005F59;
+      /* Aligned with mockup dark teal */
+      --primary-dark: #004D48;
+      --primary-mid: #00736C;
+      --primary-light: #00A59A;
+      --primary-pale: #E6F7F6;
+      --primary-pale2: #F0FDFB;
+
+      --secondary: #0F2D59;
+      /* Deep navy */
+      --secondary-dark: #0A1E3C;
+      --secondary-mid: #1A3F70;
+      --secondary-light: #2A5488;
+      --secondary-pale: #E6EEF8;
+      --secondary-pale2: #F1F6FC;
+
+      --accent: #EAB308;
+      --accent-light: #FCD34D;
+      --accent-pale: #FFFBEB;
+
+      --dark: #0F2D59;
+      --cream: #F3F4F6;
+      /* Light gray background */
+      --white: #FFFFFF;
+
+      --text-dark: #0F2D59;
+      --text-body: #475569;
+      --text-muted: #64748B;
+      --text-light: #94A3B8;
+
+      --border: #E5E7EB;
+      --border-light: rgba(15, 45, 89, 0.04);
+      --success: #15803D;
+      --success-light: #DCFCE7;
+      --danger: #991B1B;
+      --danger-light: #FEE2E2;
+
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", "DM Sans", sans-serif;
+      background: #ffffff;
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* TOPNAV DESIGN */
+    .topnav {
+      background: var(--primary);
+      padding: 0 10%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .topnav-logo-link {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      transition: var(--transition);
+    }
+
+    .topnav-logo-link:hover {
+      opacity: 0.9;
+    }
+
+    .topnav-menu {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      height: 100%;
+    }
+
+    .topnav-menu-link {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      height: 100%;
+      position: relative;
+      word-spacing: 2px;
+    }
+
+    .topnav-menu-link:hover {
+      color: #ffffff;
+    }
+
+    .topnav-menu-link.active {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .topnav-menu-link.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px 2px 0 0;
+    }
+
+    /* HERO SECTION */
+    .hero-banner-premium {
+      background: var(--primary);
+      padding: 60px 10%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner-premium::before {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.03);
+      pointer-events: none;
+    }
+
+    .hero-left-col {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .hero-badge-pill {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hero-title-premium {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+    }
+
+    .hero-desc-premium {
+      font-size: 14.5px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.7;
+      max-width: 500px;
+    }
+
+    .hero-actions-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--secondary);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(15, 45, 89, 0.2);
+    }
+
+    .btn-hero-solid:hover {
+      background: var(--secondary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 45, 89, 0.3);
+    }
+
+    .btn-hero-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .btn-hero-outline:hover {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-right-col {
+      flex: 0.8;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .hero-image-card {
+      width: 100%;
+      max-width: 310px;
+      aspect-ratio: 0.72;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 4px solid rgba(255, 255, 255, 0.1);
+      background: var(--primary-pale);
+    }
+
+    .hero-image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      display: block;
+    }
+
+
+    /* STATS ROW */
+    .stats-row-premium {
+      background: var(--secondary-pale);
+      padding: 24px 10%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .stat-card-premium {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      position: relative;
+    }
+
+    .stat-card-premium:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 15%;
+      bottom: 15%;
+      width: 1px;
+      background: #CBD5E1;
+    }
+
+    .stat-number-premium {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .stat-label-premium {
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748B;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    /* SHOWCASE CATALOG SECTION */
+    .section-showcase {
+      padding: 80px 10%;
+      background: #ffffff;
+    }
+
+    .showcase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .showcase-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .showcase-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .showcase-subtitle {
+      font-size: 13.5px;
+      color: #64748B;
+    }
+
+    .showcase-filter-pills {
+      display: flex;
+      gap: 8px;
+      background: #F1F5F9;
+      padding: 6px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .filter-pill-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748B;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-pill-btn:hover {
+      color: var(--primary);
+    }
+
+    .filter-pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* SHOWCASE CARDS GRID */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+
+    .showcase-card {
+      background: #ffffff;
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .showcase-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: #CBD5E1;
+      transform: translateY(-2px);
+    }
+
+    .card-photo-wrap {
+      position: relative;
+      aspect-ratio: 1.15;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #F3F4F6;
+      border: 1px solid #E5E7EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .card-avatar-init {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .card-vetted-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #DEF7EC;
+      color: #03543F;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .card-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-name-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .card-exp-badge {
+      background: #F1F5F9;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .card-meta-text {
+      font-size: 12.5px;
+      color: #64748B;
+      margin-top: -4px;
+    }
+
+    .card-skills-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .card-skill-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--secondary-light);
+      background: var(--secondary-pale);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .card-actions-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+      border-top: 1px solid #F3F4F6;
+      padding-top: 12px;
+    }
+
+    .card-btn-view {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--secondary);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .card-btn-view:hover {
+      background: var(--secondary-dark);
+    }
+
+    .card-btn-heart {
+      width: 32px;
+      height: 32px;
+      border: 1px solid #D1D5DB;
+      background: #ffffff;
+      border-radius: 6px;
+      color: #9CA3AF;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .card-btn-heart:hover {
+      color: #EF4444;
+      border-color: #FCA5A5;
+      background: #FEE2E2;
+    }
+
+    .showcase-footer {
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-showcase-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--secondary-pale);
+      color: var(--secondary-light);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .btn-showcase-all:hover {
+      background: #E0EBF7;
+      color: var(--secondary);
+    }
+
+    /* PARTNERSHIP CTA STRIP */
+    .cta-partnership-premium {
+      background: var(--primary);
+      padding: 60px 10%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      position: relative;
+    }
+
+    .cta-title-premium {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.3px;
+    }
+
+    .cta-desc-premium {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 600px;
+      line-height: 1.65;
+    }
+
+    .cta-actions-premium {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-cta-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--secondary);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 10px rgba(15, 45, 89, 0.2);
+    }
+
+    .btn-cta-whatsapp:hover {
+      background: var(--secondary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-cta-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .btn-cta-outline:hover {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* FOOTER DESIGN */
+    footer {
+      background: #0F172A !important;
+      padding: 60px 10% 30px !important;
+      border-top: none !important;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1.2fr 1.2fr 1.5fr;
+      gap: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 40px;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #fff;
+    }
+
+    .footer-logo-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .footer-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #94A3B8;
+    }
+
+    .footer-social-icons {
+      display: flex;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .social-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .social-icon-btn:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: #94A3B8;
+      text-decoration: none;
+      transition: var(--transition);
+      word-spacing: 2px;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+      transform: translateX(4px);
+    }
+
+    .footer-bottom {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748B;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 20px;
+    }
+
+    /* RESPONSIVE LAYOUT */
+    @media (max-width: 1024px) {
+      .topnav {
+        padding: 0 4rem;
+      }
+
+      .hero-banner-premium {
+        padding: 40px 4rem;
+        flex-direction: column;
+        text-align: center;
+        gap: 32px;
+      }
+
+      .hero-left-col {
+        align-items: center;
+      }
+
+      .hero-right-col {
+        justify-content: center;
+      }
+
+      .stats-row-premium {
+        padding: 24px 4rem;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      .stat-card-premium:nth-child(even)::after {
+        display: none;
+      }
+
+      .section-showcase {
+        padding: 60px 4rem;
+      }
+
+      .showcase-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      footer {
+        padding: 40px 4rem 30px !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stats-row-premium {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-card-premium::after {
+        display: none !important;
+      }
+
+      .showcase-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topnav {
+        padding: 12px 1.5rem !important;
+        height: auto !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        align-items: center !important;
+      }
+
+      .topnav-menu {
+        gap: 16px !important;
+        height: auto !important;
+      }
+
+      .topnav-menu-link {
+        font-size: 12.5px !important;
+        padding: 4px 0 !important;
+        height: auto !important;
+      }
+
+      .topnav-menu-link.active::after {
+        bottom: -4px !important;
+      }
+
+      .hero-banner-premium {
+        padding: 40px 1.5rem;
+      }
+
+      .hero-actions-row {
+        justify-content: center;
+      }
+
+      .section-showcase {
+        padding: 40px 1.5rem;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- TOP NAVIGATION -->
+  <nav class="topnav">
+    <div class="topnav-brand">
+      <a href="index.html" class="topnav-logo-link">Mozena-Agency</a>
+    </div>
+    <div class="topnav-menu">
+      <a href="index.html" class="topnav-menu-link active">Beranda</a>
+      <a href="katalog.html" class="topnav-menu-link">Katalog Pekerja</a>
+      <a href="registrasi.html" class="topnav-menu-link">Pendaftaran Pekerja</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero-banner-premium">
+    <div class="hero-left-col">
+      <div class="hero-badge-pill">Terpercaya &amp; Profesional</div>
+      <h1 class="hero-title-premium">
+        Solusi Domestic Helper Terbaik untuk Keluarga Anda
+      </h1>
+      <p class="hero-desc-premium">
+        Mozena Bintang Indonesia menyediakan tenaga kerja asisten rumah tangga berkualitas yang siap
+        membantu aktivitas harian Anda. Cari, filter berdasarkan keahlian yang Anda inginkan, dan konsultasikan
+        kebutuhan Anda langsung dengan admin kami melalui WhatsApp.
+      </p>
+      <div class="hero-actions-row">
+        <a href="katalog.html" class="btn-hero-solid">Cari Helper Sekarang &rarr;</a>
+      </div>
+    </div>
+    <div class="hero-right-col">
+      <div class="hero-image-card">
+        <img src="img/hero_maid.png" alt="Model Caregiver PT. Mozena" />
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS ROW -->
+  <section class="stats-row-premium">
+    <div class="stat-card-premium">
+      <span class="stat-number-premium">500+</span>
+      <span class="stat-label-premium">Penyaluran Berhasil</span>
+    </div>
+    <div class="stat-card-premium">
+      <span class="stat-number-premium">100%</span>
+      <span class="stat-label-premium">Vetted &amp; Terverifikasi</span>
+    </div>
+    <div class="stat-card-premium">
+      <span class="stat-number-premium">24/7</span>
+      <span class="stat-label-premium">Dukungan Pelanggan</span>
+    </div>
+    <div class="stat-card-premium">
+      <span class="stat-number-premium">10+ Thn</span>
+      <span class="stat-label-premium">Pengalaman Industri</span>
+    </div>
+  </section>
+
+  <!-- CATALOG SHOWCASE -->
+  <section class="section-showcase">
+    <div class="showcase-header">
+      <div class="showcase-header-left">
+        <h2 class="showcase-title">Katalog Tenaga Kerja</h2>
+        <p class="showcase-subtitle">Temukan kandidat yang paling sesuai dengan kebutuhan harian Anda.</p>
+      </div>
+      <div class="showcase-filter-pills">
+        <button class="filter-pill-btn active" onclick="filterShowcase('Semua', this)">Semua</button>
+        <button class="filter-pill-btn" onclick="filterShowcase('PRT Bersih-bersih', this)">PRT Bersih-bersih</button>
+        <button class="filter-pill-btn" onclick="filterShowcase('PRT Momong', this)">PRT Momong</button>
+        <button class="filter-pill-btn" onclick="filterShowcase('PRT Serabutan', this)">PRT Serabutan</button>
+        <button class="filter-pill-btn" onclick="filterShowcase('PRT Masak', this)">PRT Masak</button>
+        <button class="filter-pill-btn" onclick="filterShowcase('Semi Suster', this)">Semi Suster</button>
+        <button class="filter-pill-btn" onclick="filterShowcase('Suster Bayi', this)">Suster Bayi</button>
+        <button class="filter-pill-btn" onclick="filterShowcase('Suster Balita', this)">Suster Balita</button>
+        <button class="filter-pill-btn" onclick="filterShowcase('Suster Lansia', this)">Suster Lansia</button>
+      </div>
+    </div>
+
+    <!-- SHOWCASE GRID -->
+    <div class="showcase-grid" id="showcaseGrid">
+      <!-- Loaded dynamically via JavaScript -->
+    </div>
+
+    <div class="showcase-footer">
+      <a href="katalog.html" class="btn-showcase-all">Lihat Semua Katalog &nbsp;&darr;</a>
+    </div>
+  </section>
+
+  <!-- PARTNERSHIP CTA SECTION -->
+  <section class="cta-partnership-premium">
+    <h2 class="cta-title-premium">Siap Untuk Memulai Kerjasama dengan Kami?</h2>
+    <p class="cta-desc-premium">
+      Konsultasikan kebutuhan asisten rumah tangga Anda secara gratis hari ini. Tim kami siap membantu mencari yang
+      terbaik.
+    </p>
+    <div class="cta-actions-premium">
+      <a href="https://wa.me/62895406663336?text=Halo,%20saya%20ingin%20konsultasi%20mencari%20pekerja%20helper"
+        target="_blank" class="btn-cta-whatsapp">
+        Hubungi via WhatsApp &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- SLATE-900 FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo-row">
+          <img src="img/logo%20mozena.jpeg" alt="Logo" class="footer-logo-img" />
+          <span class="footer-logo-text">PT. Mozena Bintang Indonesia</span>
+        </div>
+        <p class="footer-desc">
+          Penyedia layanan domestic helper terpercaya sejak 2016. Berkomitmen pada etika, profesionalisme, dan keamanan.
+        </p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Tautan Cepat</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="katalog.html">Katalog Pekerja</a>
+          <a href="registrasi.html">Pendaftaran Pekerja</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Layanan</div>
+        <div class="footer-links">
+          <a href="katalog.html?skill=Semua">Asisten Rumah Tangga</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">Contact Us</div>
+        <div style="font-size: 13px; color: #94a3b8; display: flex; flex-direction: column; gap: 8px;">
+          <div>Jl. Ploso Timur 3A No. 80, Surabaya</div>
+          <div style="color: #ffffff; font-weight: 500;">+62 895-4066-63336 (WhatsApp)</div>
+
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
+          <a href="https://wa.me/62895406663336" target="_blank"
+            style="width: 36px; height: 36px; background: #ffffff; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #0F172A; text-decoration: none; transition: transform 0.2s;"
+            onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+              <path
+                d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.977h.004c4.368 0 7.927-3.558 7.93-7.93a7.897 7.897 0 0 0-2.327-5.621zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.618-4.955c-.199-.099-1.18-.583-1.362-.649-.182-.065-.315-.099-.447.099-.133.197-.513.649-.629.782-.117.133-.234.148-.433.048-1.936-.968-2.516-1.743-2.91-2.428-.117-.197-.012-.303.087-.402.09-.089.197-.23.297-.346.1-.115.133-.197.199-.328.065-.131.033-.246-.017-.346-.05-.099-.447-1.077-.611-1.47-.16-.387-.323-.335-.447-.341-.117-.006-.252-.007-.387-.007a.725.725 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .924.671 1.815.766 1.947.095.131 1.32 2.016 3.199 2.825.447.193.797.308 1.071.395.449.143.858.123 1.182.075.362-.054 1.18-.483 1.348-.925.168-.443.168-.823.118-.903-.05-.08-.182-.131-.381-.23z" />
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/ptmozena.surabaya?igsh=Y291NDFueW9xZ2R6" target="_blank"
+            style="width: 36px; height: 36px; background: #ffffff; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #0F172A; text-decoration: none; transition: transform 0.2s;"
+            onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+              <path
+                d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z" />
+            </svg>
+          </a>
+          <a href="https://wa.me/62895406663336?text=Halo%20Admin,%20saya%20ingin%20mengajukan%20layanan%20pengaduan"
+            target="_blank"
+            style="background: #005F59; border: 1px solid #004D48; color: #ffffff; padding: 0 16px; height: 36px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color 0.2s;"
+            onmouseover="this.style.backgroundColor='#004D48'" onmouseout="this.style.backgroundColor='#005F59'">
+            Layanan Pengaduan
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 PT. Mozena Bintang Indonesia. All rights reserved.</span>
+      <span style="display: inline-flex; align-items: center; gap: 4px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"
+          style="color: #31C48D;">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <polyline points="9 11 11 13 15 9"></polyline>
+        </svg>
+        Terdftar di Kemenaker RI
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    // Fallback Mock Candidates
+    const mockCandidates = [
+      { id: 101, nama: "Siti Aminah", keahlian: "PRT Bersih-bersih", lokasi: "Jawa Barat", pengalaman: 8, photo_url: "img/art_female_1.png" },
+      { id: 102, nama: "Ratna Sari", keahlian: "Suster Balita", lokasi: "DKI Jakarta", pengalaman: 5, photo_url: "img/art_female_2.png" },
+      { id: 103, nama: "Kartini", keahlian: "Suster Lansia", lokasi: "Jawa Tengah", pengalaman: 12, photo_url: "img/art_female_1.png" },
+      { id: 104, nama: "Dewi Lestari", keahlian: "Suster Bayi", lokasi: "Jawa Timur", pengalaman: 3, photo_url: "img/art_female_2.png" }
+    ];
+
+    window.allShowcaseData = [];
+
+    // Helper for detailed locations
+    function getDetailedLocation(lokasi) {
+      if (lokasi === "Jawa Timur") return "Surabaya";
+      if (lokasi === "Jawa Barat") return "Bandung";
+      if (lokasi === "DKI Jakarta") return "Jakarta";
+      if (lokasi === "Jawa Tengah") return "Solo";
+      if (lokasi === "Luar Pulau") return "Bali";
+      return lokasi || "Surabaya";
+    }
+
+    // Load Showcase candidates
+    async function loadShowcase() {
+      let data = [];
+      try {
+        const res = await fetch("api/get-art.php");
+        const json = await res.json();
+        if (json.status === "success" && json.data && json.data.length > 0) {
+          data = json.data;
+        }
+      } catch (e) {
+        console.error("API error:", e);
+      }
+
+      // Pad with mock data if database is short or empty
+      if (data.length === 0) {
+        data = mockCandidates;
+      } else if (data.length < 4) {
+        data = data.concat(mockCandidates.slice(0, 4 - data.length));
+      }
+
+      // Assign global state
+      window.allShowcaseData = data;
+      renderShowcase("Semua");
+    }
+
+    // Get actual age or deterministic simulated fallback
+    function getAgeOrSimulated(art) {
+      if (art && art.tanggal_lahir) {
+        const today = new Date();
+        const birthDate = new Date(art.tanggal_lahir);
+        if (!isNaN(birthDate.getTime())) {
+          let age = today.getFullYear() - birthDate.getFullYear();
+          const m = today.getMonth() - birthDate.getMonth();
+          if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+          }
+          return age;
+        }
+      }
+      const idVal = parseInt(art ? art.id : 0) || 0;
+      return 22 + (idVal * 3) % 28;
+    }
+
+    // Render showcase list
+    function renderShowcase(category) {
+      const grid = document.getElementById("showcaseGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      let filtered = window.allShowcaseData;
+
+      if (category !== "Semua") {
+        filtered = window.allShowcaseData.filter(art => {
+          const skill = (art.keahlian || "").toLowerCase();
+          const target = category.toLowerCase();
+          return skill.includes(target);
+        });
+      }
+
+      // Limit to 4 cards max
+      const sliceData = filtered.slice(0, 4);
+
+      if (sliceData.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1; background:#F9FAFB; border:1px dashed #D1D5DB; border-radius:12px; padding:40px; text-align:center; color:#64748B;">
+            Belum ada kandidat di kategori ini.
+          </div>`;
+        return;
+      }
+
+      sliceData.forEach(art => {
+        const idVal = parseInt(art.id) || 1;
+        const simAge = getAgeOrSimulated(art);
+        const displayLoc = getDetailedLocation(art.lokasi);
+        const name = art.nama || "—";
+        const expVal = parseInt(art.pengalaman) || 0;
+        const exp = expVal > 0 ? expVal + " thn" : "Baru";
+
+        let photoSrc = art.photo_url || art.foto || art.photoUrl || art.photo || art.foto_badan || null;
+        if (photoSrc && !photoSrc.startsWith("http") && !photoSrc.startsWith("data:") && !photoSrc.startsWith("img/")) {
+          photoSrc = "/ART/" + photoSrc;
+        }
+
+        const initial = name.charAt(0).toUpperCase();
+
+        const card = document.createElement("div");
+        card.className = "showcase-card";
+
+        // Photo or Initial HTML
+        const photoHtml = photoSrc
+          ? `<img src="${photoSrc}" alt="${name}" onerror="this.parentNode.innerHTML='<div class=\\'card-avatar-init\\'>${initial}</div>'">`
+          : `<div class="card-avatar-init">${initial}</div>`;
+
+        // Resolve all skills
+        let skillPillsHtml = "";
+        const skillsArray = (art.keahlian || "")
+          .split(",")
+          .map(s => s.trim())
+          .filter(Boolean);
+        if (skillsArray.length > 0) {
+          skillPillsHtml = skillsArray.map(skill => `<span class="card-skill-pill">${skill}</span>`).join("");
+        } else {
+          skillPillsHtml = `<span class="card-skill-pill">Vetted</span><span class="card-skill-pill">Profesional</span>`;
+        }
+
+        card.innerHTML = `
+          <div class="card-photo-wrap">
+            ${photoHtml}
+            <span class="card-vetted-badge">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="10" height="10" style="display:inline-block; vertical-align:middle; margin-right:2px;">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+              </svg>
+              Vetted
+            </span>
+          </div>
+          <div class="card-name-row">
+            <span class="card-name-text">${name}</span>
+            <span class="card-exp-badge">${exp}</span>
+          </div>
+          <div class="card-meta-text">${simAge} Tahun &bull; ${displayLoc}</div>
+          <div class="card-skills-row">
+            ${skillPillsHtml}
+          </div>
+          <div class="card-actions-row">
+            <a href="detail-art.html?id=${idVal}" class="card-btn-view">Lihat Profil</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Filter Showcase click event
+    function filterShowcase(category, btn) {
+      // Toggle active filter pill
+      const pills = document.querySelectorAll(".filter-pill-btn");
+      pills.forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+
+      renderShowcase(category);
+    }
+
+
+
+    // Init showcase
+    document.addEventListener("DOMContentLoaded", loadShowcase);
+  </script>
+</body>
+
+</html>

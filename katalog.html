@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Tenaga Kerja — PT. Mozena Bintang Indonesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Premium HSL Color Palette matching PT. Mozena flyer styling */
+      --primary: #0F2D59;
+      /* Deep Royal Navy */
+      --primary-dark: #0A1E3C;
+      /* Darker Navy */
+      --primary-mid: #1A3F70;
+      /* Medium Navy */
+      --primary-light: #2A5488;
+      /* Steel Navy */
+      --primary-pale: #E6EEF8;
+      /* Pale Ice Blue */
+      --primary-pale2: #F1F6FC;
+      /* Ultra Pale Ice Blue */
+
+      --secondary: #00A59A;
+      /* Vibrant Uniform Teal/Turquoise */
+      --secondary-dark: #008B81;
+      /* Dark Teal */
+      --secondary-mid: #00B3A6;
+      /* Mid Teal */
+      --secondary-light: #14B8A6;
+      /* Light Teal */
+      --secondary-pale: #E6F7F6;
+      /* Pale Teal */
+      --secondary-pale2: #F0FDFB;
+      /* Ultra Pale Teal */
+
+      --accent: #EAB308;
+      /* Star yellow/gold */
+      --accent-light: #FCD34D;
+      /* Light Gold */
+      --accent-pale: #FFFBEB;
+      /* Pale Gold */
+
+      --dark: #0F2D59;
+      /* Deep Navy */
+      --cream: #FAFBFD;
+      /* Clean background */
+      --white: #FFFFFF;
+      /* Pure White */
+
+      --text-dark: #0F2D59;
+      /* Headings */
+      --text-body: #374151;
+      /* Body text */
+      --text-muted: #6B7280;
+      /* Subtext */
+      --text-light: #94A3B8;
+      /* Muted labels */
+
+      --border: #CBECE8;
+      /* Turquoise borders */
+      --border-light: rgba(15, 45, 89, 0.05);
+
+      --tosca: var(--secondary);
+      --tosca-dark: var(--secondary-dark);
+      --tosca-mid: var(--secondary-mid);
+      --tosca-light: var(--secondary-light);
+      --tosca-pale: var(--secondary-pale);
+      --tosca-pale2: var(--secondary-pale2);
+
+      --navy: var(--primary);
+      --warm-white: var(--white);
+
+      --shadow-sm: 0 2px 8px rgba(15, 45, 89, 0.04);
+      --shadow-md: 0 10px 30px -10px rgba(15, 45, 89, 0.08);
+      --shadow-lg: 0 20px 40px -15px rgba(15, 45, 89, 0.12);
+      --shadow-glow: 0 0 12px rgba(0, 165, 154, 0.15);
+
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: #F8FAFC;
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    .gold-bar {
+      height: 4px;
+      background: linear-gradient(90deg,
+          transparent 0%,
+          var(--tosca-dark) 20%,
+          var(--tosca-mid) 50%,
+          var(--tosca-light) 80%,
+          transparent 100%);
+    }
+
+    /* TOPNAV DESIGN */
+    .topnav {
+      background: #005F59;
+      /* Solid deep teal mockup navbar */
+      padding: 0 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 95, 89, 0.1);
+    }
+
+    .logo-text {
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 0;
+      transition: var(--transition);
+      border-bottom: 2px solid transparent;
+      word-spacing: 2px;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-links a.active {
+      color: #fff;
+      border-bottom-color: #fff;
+      font-weight: 600;
+    }
+
+    /* MAIN CATALOG LAYOUT */
+    .catalog-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+    }
+
+    /* FILTER SIDEBAR */
+    .sidebar-card {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 45, 89, 0.06);
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(15, 45, 89, 0.02);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+    }
+
+    .sidebar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1.5px solid #F1F5F9;
+      padding-bottom: 12px;
+    }
+
+    .sidebar-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+
+    /* Search input inside sidebar */
+    .search-input-wrap {
+      position: relative;
+    }
+
+    .search-input-wrap input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-dark);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input-wrap input:focus {
+      border-color: var(--tosca);
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* Category Checkboxes */
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-body);
+      cursor: pointer;
+      font-weight: 500;
+      user-select: none;
+    }
+
+    .checkbox-label input {
+      display: none;
+    }
+
+    .custom-checkbox {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 4px;
+      display: inline-block;
+      position: relative;
+      transition: var(--transition);
+      background: #fff;
+    }
+
+    .checkbox-label input:checked+.custom-checkbox {
+      background: var(--tosca-dark);
+      border-color: var(--tosca-dark);
+    }
+
+    .checkbox-label input:checked+.custom-checkbox::after {
+      content: "✓";
+      color: #fff;
+      font-size: 11px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-weight: bold;
+    }
+
+    /* Experience & Location Selects */
+    .filter-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-dark);
+      outline: none;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .filter-select:focus {
+      border-color: var(--tosca);
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* Specialized Skills tag list */
+    .skills-pills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-pill {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 16px;
+      border: 1px solid #E2E8F0;
+      background: #fff;
+      color: #475569;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .skill-pill:hover {
+      border-color: var(--tosca);
+      color: var(--tosca);
+    }
+
+    .skill-pill.active {
+      background: var(--tosca-dark);
+      border-color: var(--tosca-dark);
+      color: #fff;
+    }
+
+    /* Salary Range Slider */
+    .range-slider-container {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .range-values {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .range-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #E2E8F0;
+      outline: none;
+      margin: 8px 0;
+    }
+
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--tosca-dark);
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .range-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .btn-apply-filters {
+      width: 100%;
+      background: var(--tosca-dark);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 11px 0;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .btn-apply-filters:hover {
+      background: #004D48;
+      box-shadow: 0 4px 10px rgba(0, 95, 89, 0.15);
+    }
+
+    /* CATALOG MAIN AREA */
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 24px;
+      border-bottom: 1.5px solid #E2E8F0;
+      padding-bottom: 16px;
+    }
+
+    .catalog-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .catalog-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+    }
+
+    .catalog-subtitle {
+      font-size: 13px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .sort-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .sort-select {
+      padding: 8px 12px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 12.5px;
+      font-family: inherit;
+      color: var(--text-dark);
+      outline: none;
+      cursor: pointer;
+      width: 160px;
+      transition: var(--transition);
+    }
+
+    .sort-select:focus {
+      border-color: var(--tosca);
+    }
+
+    /* GRID DESIGN (3 COLUMNS POSTER CARD) */
+    .art-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+    }
+
+    /* PREMIUM CARD DESIGN */
+    .art-poster-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(15, 30, 53, 0.04);
+      border: 1px solid rgba(15, 45, 89, 0.05);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .art-poster-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(15, 30, 53, 0.12);
+    }
+
+    .card-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.1;
+      /* Slightly landscape or square */
+      background: #F8FAFC;
+      overflow: hidden;
+    }
+
+    .card-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.4s ease;
+    }
+
+    .art-poster-card:hover .card-photo-wrap img {
+      transform: scale(1.04);
+    }
+
+    .initials-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Playfair Display", serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--tosca-dark);
+      background: var(--tosca-pale);
+    }
+
+    /* Rating Badge (Top Left) */
+    .rating-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 45, 89, 0.8);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .rating-badge span {
+      color: #EAB308;
+    }
+
+    /* Favorite Button (Top Right) */
+    .fav-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      z-index: 5;
+      color: #94A3B8;
+      transition: var(--transition);
+    }
+
+    .fav-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .fav-btn.active {
+      color: #EF4444;
+    }
+
+    /* Category Tag Overlay (Bottom Left) */
+    .category-badges {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+    }
+
+    .cat-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 4px;
+      color: #fff;
+    }
+
+    .cat-badge.category {
+      background: var(--tosca-dark);
+    }
+
+    .cat-badge.vetted {
+      background: #2563EB;
+      /* Royal Blue vetted tag */
+    }
+
+    /* Card Body Content */
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .exp-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #F0FDF4;
+      color: #16A34A;
+      border: 1px solid #BBF7D0;
+      white-space: nowrap;
+    }
+
+    .loc-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .loc-icon {
+      color: var(--tosca-dark);
+      font-size: 14px;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Subskills Row */
+    .card-subskills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .subskill-pill {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #F1F5F9;
+      color: #64748B;
+      text-transform: uppercase;
+    }
+
+    /* Lihat Profil Action Button */
+    .btn-profile {
+      width: 100%;
+      background: #005F59;
+      /* Custom premium teal */
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 11px 0;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      transition: var(--transition);
+      margin-top: 8px;
+    }
+
+    .btn-profile:hover {
+      background: #004D48;
+      box-shadow: 0 4px 10px rgba(0, 95, 89, 0.15);
+    }
+
+    /* PAGINATION */
+    .pagination-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 40px;
+      gap: 6px;
+    }
+
+    .page-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid #E2E8F0;
+      background: #fff;
+      color: var(--text-body);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--tosca);
+      color: var(--tosca);
+    }
+
+    .page-btn.active {
+      background: var(--tosca-dark);
+      border-color: var(--tosca-dark);
+      color: #fff;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* DETAILED MODAL INLINE COMPATIBILITY */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(10, 28, 50, 0.45);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--warm-white);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 1.5rem 1.8rem;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      background: var(--warm-white);
+      z-index: 1;
+      border-top: 3px solid var(--tosca);
+    }
+
+    .modal-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--tosca-pale);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--tosca-dark);
+      overflow: hidden;
+    }
+
+    .modal-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .modal-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--tosca-dark);
+      margin-bottom: 4px;
+    }
+
+    .modal-skill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--tosca-dark);
+      background: var(--tosca-pale);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2px 10px;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: none;
+      cursor: pointer;
+      font-size: 15px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: #fdecea;
+      color: #c0392b;
+      border-color: #f5c6c2;
+    }
+
+    .modal-body {
+      padding: 1.5rem 1.8rem;
+    }
+
+    .modal-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--tosca-pale2);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-meta-item label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .modal-meta-item span {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--text-dark);
+    }
+
+    .modal-section-title {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    .modal-desc {
+      font-size: 13.5px;
+      font-weight: 300;
+      color: var(--text-dark);
+      line-height: 1.75;
+      white-space: pre-wrap;
+      background: var(--tosca-pale2);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1.4rem;
+      border-left: 3px solid var(--tosca);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 7px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      letter-spacing: 0.2px;
+      flex: 1;
+    }
+
+    .btn-primary {
+      background: var(--tosca-dark);
+      color: var(--warm-white);
+    }
+
+    .btn-primary:hover {
+      background: #004D48;
+      box-shadow: 0 4px 12px rgba(0, 95, 89, 0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      flex: none;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--tosca);
+      color: var(--tosca);
+      background: var(--tosca-pale);
+    }
+
+    /* NEW PREMIUM SLATE-900 FOOTER */
+    footer {
+      background: #0F172A;
+      /* Slate-900 */
+      color: #94A3B8;
+      /* Slate-400 */
+      padding: 60px 4rem 30px;
+      border-top: none;
+      margin-top: 80px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1.5fr;
+      gap: 60px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 40px;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #fff;
+    }
+
+    .footer-logo-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+
+    .footer-desc {
+      font-size: 13.5px;
+      line-height: 1.6;
+      max-width: 360px;
+      color: #94A3B8;
+    }
+
+    .footer-social-icons {
+      display: flex;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .social-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+      transition: var(--transition);
+      font-size: 14px;
+    }
+
+    .social-icon-btn:hover {
+      background: var(--tosca-dark);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .footer-col-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 13.5px;
+      color: #94A3B8;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+      transform: translateX(4px);
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 20px auto 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #64748B;
+    }
+
+    /* RESPONSIVE DESIGNS */
+    @media (max-width: 992px) {
+      .topnav {
+        padding: 0 2rem;
+      }
+
+      .catalog-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .sidebar-card {
+        position: static;
+        width: 100%;
+      }
+
+      .art-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      footer {
+        padding: 40px 2rem 30px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topnav {
+        padding: 12px 1.5rem !important;
+        height: auto !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        align-items: center !important;
+      }
+
+      .nav-links {
+        gap: 16px !important;
+        height: auto !important;
+      }
+
+      .nav-links a {
+        font-size: 12.5px !important;
+        padding: 4px 0 !important;
+        height: auto !important;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .art-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .sort-container {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="gold-bar"></div>
+
+  <!-- TOP NAV BAR -->
+  <nav class="topnav">
+    <div class="logo-container">
+      <a href="index.html" class="logo-text">Mozena-Agency</a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="katalog.html" class="active">Katalog Pekerja</a></li>
+      <li><a href="index.html#about">Beranda</a></li>
+      <li><a href="registrasi.html">Pendaftaran Pekerja</a></li>
+    </ul>
+  </nav>
+
+  <!-- TWO-COLUMN CONTAINER -->
+  <div class="catalog-container">
+
+    <!-- LEFT COLUMN: SIDEBAR FILTER -->
+    <aside class="sidebar-col">
+      <div class="sidebar-card">
+        <div class="sidebar-title">
+          <img src="img/search.png" alt="Search" style="width: 16px; height: 16px; object-fit: contain;" /> Filter
+          Pencarian
+        </div>
+
+        <!-- Section: Cari Nama -->
+        <div class="sidebar-section">
+          <label class="section-label">Cari Nama</label>
+          <div class="search-input-wrap">
+            <input type="text" id="searchART" placeholder="Ketik nama atau kata kunci..." />
+          </div>
+        </div>
+
+        <!-- Section: Kategori Checkboxes -->
+        <div class="sidebar-section">
+          <label class="section-label">Kategori</label>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="categoryAll" checked />
+              <span class="custom-checkbox"></span>
+              Semua Kategori
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="category-checkbox" value="PRT Bersih-bersih" />
+              <span class="custom-checkbox"></span>
+              PRT Bersih-bersih
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="category-checkbox" value="PRT Momong" />
+              <span class="custom-checkbox"></span>
+              PRT Momong
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="category-checkbox" value="PRT Serabutan" />
+              <span class="custom-checkbox"></span>
+              PRT Serabutan
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="category-checkbox" value="PRT Masak" />
+              <span class="custom-checkbox"></span>
+              PRT Masak
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="category-checkbox" value="Semi Suster" />
+              <span class="custom-checkbox"></span>
+              Semi Suster
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="category-checkbox" value="Suster Bayi" />
+              <span class="custom-checkbox"></span>
+              Suster Bayi
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="category-checkbox" value="Suster Balita" />
+              <span class="custom-checkbox"></span>
+              Suster Balita
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" class="category-checkbox" value="Suster Lansia" />
+              <span class="custom-checkbox"></span>
+              Suster Lansia
+            </label>
+          </div>
+        </div>
+
+        <!-- Section: Pengalaman -->
+        <div class="sidebar-section">
+          <label class="section-label">Pengalaman Kerja</label>
+          <select id="filterExperience" class="filter-select">
+            <option value="">Semua Pengalaman</option>
+            <option value="0">Tanpa Pengalaman</option>
+            <option value="1-3">1 - 3 Tahun</option>
+            <option value="3-5">3 - 5 Tahun</option>
+            <option value="5+">5+ Tahun</option>
+          </select>
+        </div>
+
+        <!-- Section: Lokasi -->
+        <div class="sidebar-section">
+          <label class="section-label">Lokasi Penempatan</label>
+          <select id="filterLocation" class="filter-select">
+            <option value="">Semua Lokasi</option>
+            <option value="Jawa Timur">Jawa Timur</option>
+            <option value="Jabodetabek">Jabodetabek</option>
+            <option value="Luar Pulau">Luar Pulau</option>
+          </select>
+        </div>
+
+
+        <!-- Hidden select for script.js compatibility if needed -->
+        <select id="filterSkill" style="display:none;">
+          <option value="">Semua</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- RIGHT COLUMN: CATALOG CONTENT -->
+    <main class="content-col">
+      <div class="catalog-header">
+        <div class="catalog-title-wrap">
+          <h1 class="catalog-title">Katalog Tenaga Kerja</h1>
+          <div class="catalog-subtitle" id="resultCount">Menampilkan ... kandidat profesional siap kerja.</div>
+        </div>
+        <div class="sort-container">
+          <span>Urutkan:</span>
+          <select id="sortDropdown" class="sort-select">
+            <option value="relevant">Paling Relevan</option>
+            <option value="experience-desc">Pengalaman Terlama</option>
+            <option value="experience-asc">Pengalaman Terbaru</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Catalog Grid list -->
+      <div id="artList" class="art-grid"></div>
+
+      <!-- Pagination elements -->
+      <div class="pagination-container" id="paginationBar"></div>
+    </main>
+  </div>
+
+  <!-- MODAL DETAIL (FALLBACK INLINE) -->
+  <div id="artDetailModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div class="modal-avatar" id="modalAvatar">
+          <img id="modalFoto" src="" alt="" style="display: none" />
+          <span id="modalInisial"></span>
+        </div>
+        <div class="modal-title-wrap">
+          <div class="modal-title" id="detailNama">—</div>
+          <div class="modal-skill" id="detailKeahlian">—</div>
+        </div>
+        <button class="modal-close" onclick="closeArtDetail()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta-grid">
+          <div class="modal-meta-item">
+            <label>Lokasi</label><span id="detailLokasi">—</span>
+          </div>
+          <div class="modal-meta-item">
+            <label>Pengalaman</label><span id="detailPengalaman">—</span>
+          </div>
+          <div class="modal-meta-item">
+            <label>Telepon</label><span id="detailTelepon">—</span>
+          </div>
+          <div class="modal-meta-item">
+            <label>Status</label><span id="detailStatus">Tersedia</span>
+          </div>
+        </div>
+        <div class="modal-section-title">Deskripsi &amp; Pengalaman</div>
+        <div class="modal-desc" id="detailDeskripsi"></div>
+        <div class="modal-actions">
+          <a id="detailWaBtn" href="#" target="_blank" class="btn btn-primary">💬 Hubungi via WhatsApp</a>
+          <button onclick="closeArtDetail()" class="btn btn-outline">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo-row">
+          <img src="img/logo%20mozena.jpeg" alt="Logo" class="footer-logo-img" />
+          <span class="footer-logo-text">PT. Mozena Bintang Indonesia</span>
+        </div>
+        <p class="footer-desc">
+          Penyedia tenaga kerja domestik terpercaya, profesional, dan telah melalui proses verifikasi yang ketat untuk
+          kenyamanan keluarga Anda.
+        </p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Tautan Cepat</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="katalog.html">Katalog PRT</a>
+          <a href="registrasi.html">Registrasi Calon Pekerja</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact Us</div>
+        <div style="font-size: 13px; color: #94a3b8; display: flex; flex-direction: column; gap: 8px;">
+          <div>PT. Mozena Bintang Indonesia</div>
+          <div>Jl. Ploso Timur 3A No. 80, Surabaya</div>
+          <div style="color: #ffffff; font-weight: 500;">+62 895-4066-63336 (WhatsApp)</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
+          <a href="https://wa.me/62895406663336" target="_blank"
+            style="width: 36px; height: 36px; background: #ffffff; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #0F172A; text-decoration: none; transition: transform 0.2s;"
+            onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+              <path
+                d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.977h.004c4.368 0 7.927-3.558 7.93-7.93a7.897 7.897 0 0 0-2.327-5.621zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.618-4.955c-.199-.099-1.18-.583-1.362-.649-.182-.065-.315-.099-.447.099-.133.197-.513.649-.629.782-.117.133-.234.148-.433.048-1.936-.968-2.516-1.743-2.91-2.428-.117-.197-.012-.303.087-.402.09-.089.197-.23.297-.346.1-.115.133-.197.199-.328.065-.131.033-.246-.017-.346-.05-.099-.447-1.077-.611-1.47-.16-.387-.323-.335-.447-.341-.117-.006-.252-.007-.387-.007a.725.725 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .924.671 1.815.766 1.947.095.131 1.32 2.016 3.199 2.825.447.193.797.308 1.071.395.449.143.858.123 1.182.075.362-.054 1.18-.483 1.348-.925.168-.443.168-.823.118-.903-.05-.08-.182-.131-.381-.23z" />
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/ptmozena.surabaya?igsh=Y291NDFueW9xZ2R6" target="_blank"
+            style="width: 36px; height: 36px; background: #ffffff; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #0F172A; text-decoration: none; transition: transform 0.2s;"
+            onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+              <path
+                d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.999 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z" />
+            </svg>
+          </a>
+          <a href="https://wa.me/62895406663336?text=Halo%20Admin,%20saya%20ingin%20mengajukan%20layanan%20pengaduan"
+            target="_blank"
+            style="background: #005F59; border: 1px solid #004D48; color: #ffffff; padding: 0 16px; height: 36px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; text-decoration: none; cursor: pointer; transition: background-color 0.2s;"
+            onmouseover="this.style.backgroundColor='#004D48'" onmouseout="this.style.backgroundColor='#005F59'">
+            Layanan Pengaduan
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 PT. Mozena Bintang Indonesia. All rights reserved.</span>
+      <span>Menghadirkan kenyamanan bagi rumah tangga Anda.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
